@@ -1,7 +1,7 @@
 # TaskFlow
 
 Gerenciador de tarefas de equipe em FastAPI e SQLite. É o projeto condutor do livro
-[Desenvolvimento de Software](https://lambdageo-edu.github.io/book-engenharia-de-software/).
+[Desenvolvimento de Software](https://lambdageo-edu.github.io/book-desenvolvimento-de-software/).
 
 ## Como rodar
 
