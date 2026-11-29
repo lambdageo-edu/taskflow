@@ -107,8 +107,11 @@ jobs:
         if: github.event_name == 'push'
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          IMAGEM: ghcr.io/${{ github.repository }}:${{ github.sha }}
+          REPOSITORIO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
         run: |
+          # O registro só aceita minúsculas, e o nome do dono pode ter maiúsculas.
+          IMAGEM="ghcr.io/${REPOSITORIO,,}:$COMMIT"
           echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker tag taskflow "$IMAGEM"
           docker push "$IMAGEM"
