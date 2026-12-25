@@ -112,7 +112,8 @@ def definir_responsavel(
             422, "O responsável precisa ser membro do projeto"
         ) from None
     if cursor.rowcount == 0:
-        raise HTTPException(403, "A tarefa já tem outro responsável")
+        # A pessoa pode assumir, mas o estado atual não deixa: 409, como no livro.
+        raise HTTPException(409, "A tarefa já tem outro responsável")
     return buscar(banco, projeto, tarefa_id)
 
 

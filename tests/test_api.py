@@ -68,9 +68,15 @@ def test_membro_que_nao_e_responsavel_recebe_403(equipe):
     como, ids, _, tarefa = equipe
     como("ana").put(f"{tarefa}/responsavel", json={"usuario_id": ids["bia"]})
     assert como("caio").post(f"{tarefa}/iniciar").status_code == 403
-    roubo = como("caio").put(f"{tarefa}/responsavel", json={"usuario_id": ids["caio"]})
-    assert roubo.status_code == 403
     assert como("ana").get(tarefa).json()["status"] == "pendente"
+
+
+def test_tarefa_com_outro_responsavel_recebe_409(equipe):
+    como, ids, _, tarefa = equipe
+    como("ana").put(f"{tarefa}/responsavel", json={"usuario_id": ids["bia"]})
+    roubo = como("caio").put(f"{tarefa}/responsavel", json={"usuario_id": ids["caio"]})
+    assert roubo.status_code == 409
+    assert como("ana").get(tarefa).json()["responsavel_id"] == ids["bia"]
 
 
 def test_membro_nao_atribui_a_outra_pessoa(equipe):
